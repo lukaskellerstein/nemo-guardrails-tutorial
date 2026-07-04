@@ -1,0 +1,17 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI assistant focused on AI safety topics.
+      Be concise and accurate.
+
+rails:
+  input:
+    flows:
+      - check pii in input
+      - check topic allowed

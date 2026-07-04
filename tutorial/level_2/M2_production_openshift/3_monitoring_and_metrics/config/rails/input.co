@@ -1,0 +1,14 @@
+import core
+import llm
+import guardrails
+
+flow check safety
+  user said $text
+  $is_safe = await check_input_safety(text=$text)
+  if not $is_safe
+    bot say "This request has been blocked by safety filters."
+    abort
+
+flow main
+  activate check safety
+  activate llm continuation

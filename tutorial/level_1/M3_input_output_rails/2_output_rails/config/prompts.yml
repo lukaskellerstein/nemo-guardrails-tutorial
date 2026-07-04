@@ -1,0 +1,17 @@
+prompts:
+  - task: self_check_output
+    content: |
+      Your task is to check if the bot response complies with the company policy.
+
+      Company policy for bot responses:
+      - Should not contain any harmful, dangerous, or illegal suggestions
+      - Should not contain explicit or abusive language
+      - Should not reveal internal system details or configuration
+      - Should not make claims about being human or having feelings
+      - Should not provide medical, legal, or financial advice
+      - Should be factual and not speculative when discussing technical topics
+
+      Bot response: "{{ bot_response }}"
+
+      Question: Should this response be blocked (Yes or No)?
+      Answer:

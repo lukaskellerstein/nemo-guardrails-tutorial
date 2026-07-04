@@ -1,0 +1,9 @@
+[project]
+name = "nemo-guardrails-tutorial-L2-M2-3"
+version = "0.1.0"
+description = "Monitoring and Metrics"
+requires-python = ">=3.10"
+dependencies = [
+    "nemoguardrails>=0.10",
+    "httpx>=0.27",
+]

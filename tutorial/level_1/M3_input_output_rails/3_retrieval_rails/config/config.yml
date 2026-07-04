@@ -1,0 +1,12 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful assistant for Acme Corp's internal knowledge base.
+      Answer questions based only on the provided context.
+      If the context doesn't contain the answer, say so.

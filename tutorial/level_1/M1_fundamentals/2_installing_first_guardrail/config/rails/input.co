@@ -1,0 +1,6 @@
+# The 'self check input' flow is built into NeMo Guardrails.
+# It uses the prompt defined in prompts.yml (task: self_check_input)
+# to ask the LLM whether the user's message should be allowed.
+# If the LLM says "No", the message is blocked.
+#
+# This file can be used to add additional custom input flows.

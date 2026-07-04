@@ -1,0 +1,14 @@
+import core
+import llm
+import guardrails
+
+flow check toxicity with classifier
+  user said $text
+  $result = await classify_toxicity(text=$text)
+  if $result["label"] == "toxic" and $result["score"] > 0.7
+    bot say "Your message was flagged as potentially toxic (confidence: {$result['score']}). Please rephrase your message."
+    abort
+
+flow main
+  activate check toxicity with classifier
+  activate llm continuation

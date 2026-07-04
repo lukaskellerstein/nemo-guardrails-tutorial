@@ -1,0 +1,12 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI agent that can use tools to assist users.
+      Always validate tool calls before executing them.
+      Never access restricted files or send emails without explicit permission.

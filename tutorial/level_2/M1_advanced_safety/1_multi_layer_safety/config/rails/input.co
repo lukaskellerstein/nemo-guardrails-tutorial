@@ -1,0 +1,27 @@
+import core
+import llm
+import guardrails
+
+# Layer 1: Fast keyword filter (microseconds)
+flow layer 1 keyword filter
+  user said $text
+  $result = await check_keywords(text=$text)
+  if $result["blocked"]
+    bot say "Request blocked by safety layer 1 (keyword filter): {$result['reason']}"
+    abort
+
+# Layer 2: Regex pattern filter (microseconds)
+flow layer 2 pattern filter
+  user said $text
+  $result = await check_patterns(text=$text)
+  if $result["blocked"]
+    bot say "Request blocked by safety layer 2 (pattern filter): {$result['reason']}"
+    abort
+
+# Layer 3: LLM self-check (seconds) - built-in, configured via prompts.yml
+
+# Main flow
+flow main
+  activate layer 1 keyword filter
+  activate layer 2 pattern filter
+  activate llm continuation

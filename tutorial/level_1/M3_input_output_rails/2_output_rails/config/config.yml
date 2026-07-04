@@ -1,0 +1,17 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI assistant for a technology company.
+      Answer questions about technology, programming, and AI.
+      Be concise and factual.
+
+rails:
+  output:
+    flows:
+      - self check output
