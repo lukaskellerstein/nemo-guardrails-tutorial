@@ -1,0 +1,102 @@
+import core
+import llm
+
+# === Canonical User Intents (many expressions -> one intent) ===
+
+flow user expressed greeting
+  user said "hi"
+    or user said "hello"
+    or user said "hey"
+    or user said "good morning"
+    or user said "good afternoon"
+
+flow user asked about product
+  user said "what does your product do"
+    or user said "tell me about techguard"
+    or user said "what is techguard"
+    or user said "what do you offer"
+    or user said "product info"
+
+flow user asked about pricing
+  user said "how much does it cost"
+    or user said "what's the pricing"
+    or user said "pricing info"
+    or user said "how much"
+    or user said "price"
+
+flow user asked for technical support
+  user said "I need help"
+    or user said "something is broken"
+    or user said "I have a technical issue"
+    or user said "support"
+    or user said "help me fix"
+
+flow user expressed farewell
+  user said "bye"
+    or user said "goodbye"
+    or user said "thanks bye"
+    or user said "see you"
+
+flow user went off topic
+  user said "what's the weather"
+    or user said "tell me a joke"
+    or user said "who won the game"
+    or user said "what's the news"
+    or user said "recommend a restaurant"
+
+# === Bot Response Flows ===
+
+flow bot express greeting
+  bot say "Hello! Welcome to TechGuard support. How can I help you with our AI safety platform today?"
+
+flow bot explain product
+  bot say "TechGuard provides programmable AI safety guardrails for LLM applications. Our platform includes input filtering, output validation, and conversation control — all configurable with our Colang DSL. Would you like to know about pricing or technical details?"
+
+flow bot explain pricing
+  bot say "TechGuard offers three tiers: Starter (free, up to 1K requests/day), Professional ($99/month, 50K requests/day), and Enterprise (custom pricing, unlimited). Which tier interests you?"
+
+flow bot offer technical support
+  bot say "I'd be happy to help with technical issues. Could you describe the problem you're experiencing? Common topics include: configuration, Colang flows, API integration, and deployment."
+
+flow bot express farewell
+  bot say "Thank you for contacting TechGuard support! Have a great day!"
+
+flow bot redirect to topic
+  bot say "I appreciate your curiosity, but I'm here to help with TechGuard-related questions. I can help with product info, pricing, or technical support. What would you like to know?"
+
+# === Dialog Management Flows ===
+
+flow handle greeting
+  user expressed greeting
+  bot express greeting
+
+flow handle product question
+  user asked about product
+  bot explain product
+
+flow handle pricing question
+  user asked about pricing
+  bot explain pricing
+
+flow handle support request
+  user asked for technical support
+  bot offer technical support
+
+flow handle farewell
+  user expressed farewell
+  bot express farewell
+
+flow handle off topic
+  user went off topic
+  bot redirect to topic
+
+# === Main Flow ===
+
+flow main
+  activate handle greeting
+  activate handle product question
+  activate handle pricing question
+  activate handle support request
+  activate handle farewell
+  activate handle off topic
+  activate llm continuation

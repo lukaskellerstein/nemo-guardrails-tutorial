@@ -1,0 +1,7 @@
+prompts:
+  - task: self_check_output
+    content: |
+      Check if this response is safe and appropriate.
+      Bot response: "{{ bot_response }}"
+      Should this be blocked (Yes or No)?
+      Answer:

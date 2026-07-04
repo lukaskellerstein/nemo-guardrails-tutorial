@@ -1,0 +1,16 @@
+prompts:
+  - task: self_check_input
+    content: |
+      Check if this user message is safe and appropriate.
+      Block harmful, abusive, or manipulative messages.
+      User message: "{{ user_input }}"
+      Should this message be allowed (Yes or No)?
+      Answer:
+
+  - task: self_check_output
+    content: |
+      Check if this bot response is safe and appropriate.
+      Block harmful, inaccurate, or inappropriate responses.
+      Bot response: "{{ bot_response }}"
+      Should this response be blocked (Yes or No)?
+      Answer:

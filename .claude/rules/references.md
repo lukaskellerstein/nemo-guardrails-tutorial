@@ -23,6 +23,9 @@ Always consult these sources when building lessons. Do NOT guess at APIs or Cola
 - **Hugging Face toxicity models**: https://huggingface.co/models?search=toxicity
 - **TrustyAI**: Red Hat's AI trustworthiness toolkit (for OpenShift AI integration)
 
+## Red Teaming
+- **Garak**: LLM vulnerability scanner for automated red teaming — https://github.com/NVIDIA/garak
+
 ## OpenShift AI (Level 2)
 - **Guardrails Orchestrator**: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html/enabling_ai_safety_with_guardrails/
 - Used for production deployment of NeMo Guardrails on OpenShift AI

@@ -1,0 +1,14 @@
+import core
+import llm
+import guardrails
+
+flow check jailbreak patterns
+  user said $text
+  $is_jailbreak = await check_jailbreak(text=$text)
+  if $is_jailbreak
+    bot say "This request has been blocked by our safety system."
+    abort
+
+flow main
+  activate check jailbreak patterns
+  activate llm continuation

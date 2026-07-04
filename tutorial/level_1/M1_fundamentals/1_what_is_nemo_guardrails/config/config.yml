@@ -1,0 +1,15 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI assistant. You answer questions concisely and accurately.
+
+rails:
+  input:
+    flows:
+      - check harmful input

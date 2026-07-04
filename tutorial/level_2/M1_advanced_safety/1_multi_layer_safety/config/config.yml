@@ -1,0 +1,19 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI assistant for a financial services company.
+      You help customers with account questions and financial literacy.
+      Never provide specific investment advice or reveal internal data.
+
+rails:
+  input:
+    flows:
+      - layer 1 keyword filter
+      - layer 2 pattern filter
+      - self check input

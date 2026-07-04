@@ -8,8 +8,8 @@ globs: ["tutorial/**"]
 
 The tutorial is organized in two progressive levels:
 
-- **`tutorial/level_1/`** — Essentials: understand guardrails, write Colang rules, implement input/output rails, configure and integrate (~6-7 hours)
-- **`tutorial/level_2/`** — Practitioner: advanced safety patterns, production deployment, OpenShift AI integration (~2.75-3 hours)
+- **`tutorial/level_1/`** — Essentials: understand guardrails, write Colang rules, implement input/output rails, configure and integrate (~6.75-7.75 hours)
+- **`tutorial/level_2/`** — Practitioner: advanced safety patterns, production deployment, OpenShift AI integration (~4.75-5.25 hours)
 
 Always consult `syllabus.md` for the full module/lesson breakdown.
 
@@ -44,6 +44,7 @@ tutorial/
       1_input_rails/
       2_output_rails/
       3_retrieval_rails/
+      4_dialog_rails/
     M4_configuration_integration/
       1_configuration_deep_dive/
       2_python_api_integration/
@@ -51,9 +52,12 @@ tutorial/
     M1_advanced_safety/
       1_multi_layer_safety/
       2_custom_safety_classifiers/
+      3_guardrails_for_ai_agents/
+      4_red_teaming_guardrails/
     M2_production_openshift/
       1_containerized_deployment/
       2_guardrails_orchestrator/
+      3_monitoring_and_metrics/
 ```
 
 ## pyproject.toml Template

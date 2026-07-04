@@ -26,6 +26,7 @@
 - Input rails: content moderation, jailbreak detection, topic control, PII detection
 - Output rails: hallucination detection, sensitive topic filtering, content policy
 - Retrieval rails: filtering RAG context before injection
+- Dialog rails: multi-turn conversation control, canonical forms, topic steering
 - Self-check: using the LLM to evaluate its own output
 - Fallback responses for blocked content
 
@@ -43,13 +44,19 @@
 - Complementary techniques: statistical classifiers, LLM judges, rule-based filters
 - Custom safety classifiers: training, integrating as Colang actions
 - Hugging Face safety models, Llama Guard integration
-- Measuring safety: red team testing, false positive rates
+- Guardrails for AI agents: intercepting tool calls, validating parameters, MCP integration
+- Multi-agent safety: different guardrail configs per agent role
+- Red teaming guardrails: systematic adversarial testing, attack categories
+- Automated red teaming with Garak
+- Measuring safety: bypass rates, false positive rates
 
 #### Production and OpenShift AI (L2-M2)
 - Containerized NeMo Guardrails deployment
 - Guardrails Orchestrator on OpenShift AI
 - Integration with TrustyAI detectors
-- Prometheus metrics for monitoring guardrail activations
+- Monitoring and metrics: Prometheus metrics for guardrail activations
+- Grafana dashboards, alerting on blocked request spikes
+- Structured logging of rail activations
 
 ## Configuration Pattern (config.yml)
 

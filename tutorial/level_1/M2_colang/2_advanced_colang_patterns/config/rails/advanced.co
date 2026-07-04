@@ -1,0 +1,35 @@
+import core
+import llm
+import guardrails
+
+# Pattern 1: PII Detection using custom Python action
+flow check pii in input
+  user said $text
+  $has_pii = await detect_pii(text=$text)
+  if $has_pii
+    bot say "I detected personal information in your message (email, phone, SSN, or credit card number). Please remove it before continuing."
+    abort
+
+# Pattern 2: Topic control with if/elif/else
+flow check topic allowed
+  user said $text
+  $topic = await classify_topic(text=$text)
+  if $topic == "restricted"
+    bot say "That topic is outside my scope. I focus on AI safety and guardrails topics."
+    abort
+  elif $topic == "unknown"
+    bot say "I'm not sure if that's within my scope, but I'll try to help."
+
+# Pattern 3: Message length validation with conditionals
+flow check message length
+  user said $text
+  $length = await get_message_length(text=$text)
+  if $length > 500
+    bot say "Your message is quite long. Please keep messages under 500 characters for best results."
+    abort
+
+# Main flow
+flow main
+  activate check pii in input
+  activate check topic allowed
+  activate llm continuation

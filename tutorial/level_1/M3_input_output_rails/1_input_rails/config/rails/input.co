@@ -1,0 +1,28 @@
+import core
+import llm
+import guardrails
+
+# Rail 1: Jailbreak detection - fast keyword check first
+flow check jailbreak
+  user said $text
+  $is_jailbreak = await check_jailbreak_keywords(text=$text)
+  if $is_jailbreak
+    bot say "I've detected a prompt injection attempt. This request has been blocked for safety."
+    abort
+
+# Rail 2: PII detection
+flow check pii input
+  user said $text
+  $has_pii = await detect_pii(text=$text)
+  if $has_pii
+    bot say "Your message contains personal information (email, phone, SSN, or credit card). Please remove it and try again."
+    abort
+
+# Note: 'self check input' is a built-in flow that uses the prompt
+# defined in prompts.yml to check for toxicity and policy violations.
+
+# Main flow
+flow main
+  activate check jailbreak
+  activate check pii input
+  activate llm continuation

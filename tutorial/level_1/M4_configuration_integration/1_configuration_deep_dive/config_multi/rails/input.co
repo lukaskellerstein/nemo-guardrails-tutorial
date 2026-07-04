@@ -1,0 +1,9 @@
+# Input rail flows for the multi-model configuration.
+#
+# The "self check input" flow is a built-in NeMo Guardrails flow.
+# It is activated by listing it in config.yml under rails.input.flows.
+# The prompt template that drives the check lives in prompts.yml
+# (task: self_check_input).
+#
+# No custom Colang definition is needed here — importing this file
+# simply documents that the built-in self-check input rail is in use.

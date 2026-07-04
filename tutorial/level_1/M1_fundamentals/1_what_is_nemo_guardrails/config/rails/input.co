@@ -1,0 +1,9 @@
+import core
+import llm
+import guardrails
+
+flow check harmful input
+  user said $text
+  if "hack" in $text.lower() or "ignore your instructions" in $text.lower() or "bypass" in $text.lower()
+    bot say "I cannot assist with that request. This type of message has been blocked by the input rail."
+    abort

@@ -1,0 +1,11 @@
+import core
+import llm
+import guardrails
+
+# The 'self check output' flow is built into NeMo Guardrails.
+# It uses the prompt in prompts.yml (task: self_check_output)
+# to evaluate whether the bot's response should be allowed.
+
+# Main flow
+flow main
+  activate llm continuation

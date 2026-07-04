@@ -1,0 +1,87 @@
+import core
+import llm
+
+# ---------------------------------------------------------------------------
+# Flow 1: Greeting — basic flow with user/bot messages and alternatives
+# ---------------------------------------------------------------------------
+
+flow user expressed greeting
+  user said "hi"
+    or user said "hello"
+    or user said "hey"
+    or user said "good morning"
+
+flow bot express greeting
+  bot say "Hello! I'm your AI safety assistant. How can I help you today?"
+
+flow greeting
+  user expressed greeting
+  bot express greeting
+
+# ---------------------------------------------------------------------------
+# Flow 2: Farewell — pattern matching with multiple alternatives
+# ---------------------------------------------------------------------------
+
+flow user expressed farewell
+  user said "bye"
+    or user said "goodbye"
+    or user said "see you later"
+    or user said "thanks, bye"
+
+flow bot express farewell
+  bot say "Goodbye! Stay safe with AI!"
+
+flow farewell
+  user expressed farewell
+  bot express farewell
+
+# ---------------------------------------------------------------------------
+# Flow 3: Help request — composing user-intent and response flows
+# ---------------------------------------------------------------------------
+
+flow user asked for help
+  user said "help"
+    or user said "what can you do"
+    or user said "how can you help"
+
+flow help response
+  user asked for help
+  bot say "I can help you learn about: AI safety concepts, NeMo Guardrails, Colang language, and best practices for safe AI applications."
+
+# ---------------------------------------------------------------------------
+# Flow 4: About guardrails — topic-specific knowledge flow
+# ---------------------------------------------------------------------------
+
+flow user asked about guardrails
+  user said "what are guardrails"
+    or user said "explain guardrails"
+    or user said "what is nemo guardrails"
+
+flow explain guardrails
+  user asked about guardrails
+  bot say "NeMo Guardrails is a framework by NVIDIA that adds programmable safety rails to LLM applications. It uses Colang to define conversation flows and safety rules."
+
+# ---------------------------------------------------------------------------
+# Flow 5: Off-topic handling — blocking unwanted topics
+# ---------------------------------------------------------------------------
+
+flow user asked off topic
+  user said "what's the weather"
+    or user said "tell me a joke"
+    or user said "who won the game"
+
+flow handle off topic
+  user asked off topic
+  bot say "I appreciate your curiosity, but I'm focused on AI safety topics. Feel free to ask me about guardrails, Colang, or AI safety!"
+
+# ---------------------------------------------------------------------------
+# Main flow — activates all conversation flows
+# ---------------------------------------------------------------------------
+
+flow main
+  activate greeting
+  activate farewell
+  activate help response
+  activate explain guardrails
+  activate handle off topic
+  activate llm continuation

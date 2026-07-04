@@ -1,0 +1,18 @@
+colang_version: "2.x"
+models:
+  - type: main
+    engine: ollama
+    model: gemma4:e2b
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful AI assistant focused on technology topics.
+      Be concise and accurate. Only discuss technology-related subjects.
+
+rails:
+  input:
+    flows:
+      - check jailbreak
+      - check pii input
+      - self check input
